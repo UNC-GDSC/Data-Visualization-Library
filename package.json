@@ -1,0 +1,30 @@
+{
+  "name": "@teachviz/data-viz-library",
+  "version": "1.0.0",
+  "description": "A lightweight, educational data visualization library built with TypeScript, D3.js, and Canvas API",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "demo": "npx http-server . -p 8080"
+  },
+  "keywords": [
+    "data-visualization",
+    "charts",
+    "canvas",
+    "d3",
+    "typescript",
+    "educational",
+    "teaching"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/d3": "^7.4.3",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "d3": "^7.8.5"
+  }
+}

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TeachViz - Data Visualization Library Demo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      color: white;
+      margin-bottom: 50px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .controls {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .controls h3 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .theme-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      background: #667eea;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    button:hover {
+      background: #764ba2;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    button.active {
+      background: #764ba2;
+      box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.3);
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(700px, 1fr));
+      gap: 30px;
+    }
+
+    .chart-container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .chart-container h2 {
+      margin-bottom: 20px;
+      color: #333;
+      font-size: 1.5rem;
+    }
+
+    canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .info {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+    }
+
+    .info h3 {
+      margin-bottom: 10px;
+    }
+
+    .info ul {
+      list-style-position: inside;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📊 TeachViz</h1>
+      <p class="subtitle">A Lightweight Data Visualization Library for Teaching</p>
+    </header>
+
+    <div class="info">
+      <h3>🎓 About This Library</h3>
+      <ul>
+        <li>Built with TypeScript, D3.js, and Canvas API</li>
+        <li>Ready-to-use components: Bar, Line, Pie, and Scatter charts</li>
+        <li>4 educational themed presets</li>
+        <li>Perfect for teaching frontend graph rendering</li>
+      </ul>
+    </div>
+
+    <div class="controls">
+      <h3>🎨 Choose a Theme</h3>
+      <div class="theme-buttons">
+        <button onclick="changeTheme('light')" class="active" id="btn-light">Light</button>
+        <button onclick="changeTheme('dark')" id="btn-dark">Dark</button>
+        <button onclick="changeTheme('educational')" id="btn-educational">Educational</button>
+        <button onclick="changeTheme('pastel')" id="btn-pastel">Pastel</button>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-container">
+        <h2>📊 Bar Chart</h2>
+        <canvas id="barChart"></canvas>
+      </div>
+
+      <div class="chart-container">
+        <h2>📈 Line Chart</h2>
+        <canvas id="lineChart"></canvas>
+      </div>
+
+      <div class="chart-container">
+        <h2>🥧 Pie Chart</h2>
+        <canvas id="pieChart"></canvas>
+      </div>
+
+      <div class="chart-container">
+        <h2>🔵 Scatter Plot</h2>
+        <canvas id="scatterPlot"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>
